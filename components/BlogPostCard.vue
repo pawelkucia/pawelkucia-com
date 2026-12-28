@@ -1,14 +1,16 @@
 <template>
   <article class="border border-gray-200 dark:border-blue-900/40 rounded-2xl overflow-hidden bg-white/40 dark:bg-blue-900/10 backdrop-blur-sm hover:border-orange-500/50 dark:hover:border-orange-500/50 transition-colors h-full">
     <NuxtLink :to="post._path" :class="['group flex h-full', horizontal ? 'flex-col sm:flex-row' : 'flex-col']">
-      <img
+      <div
         v-if="post.cover"
-        :src="`/images/blog/${slug}.jpeg`"
-        :alt="post.title"
-        :class="horizontal
-          ? 'w-full h-48 sm:w-48 sm:h-auto flex-shrink-0 object-cover transition-transform duration-300 group-hover:scale-110'
-          : 'w-full h-48 object-cover flex-shrink-0 transition-transform duration-300 group-hover:scale-110'"
-      />
+        :class="['relative w-full aspect-square flex-shrink-0 overflow-hidden', horizontal && 'sm:w-64 sm:aspect-auto sm:min-h-64']"
+      >
+        <img
+          :src="`/images/blog/${slug}.jpeg`"
+          :alt="post.title"
+          class="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+        />
+      </div>
       <div class="p-6 flex flex-col justify-between flex-1 min-w-0">
         <div>
           <h2 class="text-xl font-bold text-black dark:text-white group-hover:text-orange-600 dark:group-hover:text-orange-500 transition-colors mb-2">

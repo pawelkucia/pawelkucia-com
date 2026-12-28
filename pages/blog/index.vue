@@ -2,7 +2,7 @@
   <main class="min-h-screen bg-primary-light dark:bg-primary-dark text-gray-900 dark:text-white">
     <TheHeader />
   <div class="pt-28 pb-16">
-    <div class="container mx-auto px-4 max-w-3xl">
+    <div class="container mx-auto px-4 max-w-5xl">
       <Breadcrumbs :crumbs="[{ label: 'Home', to: '/' }, { label: 'Blog' }]" />
       <h1 class="text-4xl font-bold text-black dark:text-white mb-2">Blog</h1>
       <p class="text-lg text-gray-700 dark:text-gray-400 mb-12">Notes on full-stack development, architecture, and tooling.</p>
@@ -13,45 +13,36 @@
 
       <p v-else class="text-gray-500 dark:text-gray-400">No posts yet.</p>
 
-      <div v-if="totalPages > 1" class="flex items-center justify-center gap-2 mt-12">
+      <nav v-if="totalPages > 1" aria-label="Pagination" class="flex items-center justify-center gap-1 sm:gap-2 mt-12">
         <NuxtLink
-          :to="page > 1 ? { query: { page: page - 1 } } : undefined"
-          :class="[
-            'px-4 py-2 rounded-lg text-sm font-medium transition-colors',
-            page > 1
-              ? 'border border-gray-300 dark:border-blue-900/40 hover:border-orange-500/50 dark:hover:border-orange-500/50 text-gray-700 dark:text-gray-300'
-              : 'pointer-events-none opacity-40 border border-gray-200 dark:border-blue-900/20 text-gray-400 dark:text-gray-600'
-          ]"
+          :to="page > 1 ? pageLink(page - 1) : undefined"
+          aria-label="Previous page"
+          :class="[navClass, page > 1 ? idleClass : disabledClass]"
         >
-          &larr; Prev
+          &larr;<span class="hidden sm:inline">&nbsp;Prev</span>
         </NuxtLink>
 
-        <NuxtLink
-          v-for="p in totalPages"
-          :key="p"
-          :to="{ query: p === 1 ? undefined : { page: p } }"
-          :class="[
-            'w-9 h-9 flex items-center justify-center rounded-lg text-sm font-medium transition-colors',
-            p === page
-              ? 'border border-orange-500 text-orange-500'
-              : 'border border-gray-300 dark:border-blue-900/40 hover:border-orange-500/50 dark:hover:border-orange-500/50 text-gray-700 dark:text-gray-300'
-          ]"
-        >
-          {{ p }}
-        </NuxtLink>
+        <template v-for="(item, index) in pageItems" :key="index">
+          <span v-if="item === null" aria-hidden="true" :class="[cellClass, 'text-gray-500']">&hellip;</span>
+          <NuxtLink
+            v-else
+            :to="pageLink(item)"
+            :aria-label="`Page ${item}`"
+            :aria-current="item === page ? 'page' : undefined"
+            :class="[cellClass, 'border transition-colors', item === page ? 'border-orange-500 bg-orange-500/10 text-orange-500' : idleClass]"
+          >
+            {{ item }}
+          </NuxtLink>
+        </template>
 
         <NuxtLink
-          :to="page < totalPages ? { query: { page: page + 1 } } : undefined"
-          :class="[
-            'px-4 py-2 rounded-lg text-sm font-medium transition-colors',
-            page < totalPages
-              ? 'border border-gray-300 dark:border-blue-900/40 hover:border-orange-500/50 dark:hover:border-orange-500/50 text-gray-700 dark:text-gray-300'
-              : 'pointer-events-none opacity-40 border border-gray-200 dark:border-blue-900/20 text-gray-400 dark:text-gray-600'
-          ]"
+          :to="page < totalPages ? pageLink(page + 1) : undefined"
+          aria-label="Next page"
+          :class="[navClass, page < totalPages ? idleClass : disabledClass]"
         >
-          Next &rarr;
+          <span class="hidden sm:inline">Next&nbsp;</span>&rarr;
         </NuxtLink>
-      </div>
+      </nav>
     </div>
   </div>
   </main>
@@ -71,6 +62,26 @@ const { data: allSlugs } = await useAsyncData('blog-posts-count', () =>
 )
 
 const totalPages = computed(() => Math.ceil((allSlugs.value?.length ?? 0) / POSTS_PER_PAGE))
+
+// First, last and the pages around the current one; null marks a gap.
+// Always 7 items once there are more than 7 pages, so the row doesn't jump.
+const pageItems = computed<(number | null)[]>(() => {
+  const total = totalPages.value
+  const current = Math.min(page.value, total)
+  const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i)
+
+  if (total <= 7) return range(1, total)
+  if (current <= 4) return [...range(1, 5), null, total]
+  if (current >= total - 3) return [1, null, ...range(total - 4, total)]
+  return [1, null, current - 1, current, current + 1, null, total]
+})
+
+const pageLink = (p: number) => ({ query: p === 1 ? {} : { page: p } })
+
+const cellClass = 'w-8 h-9 sm:w-10 sm:h-10 shrink-0 flex items-center justify-center rounded-lg text-sm font-medium'
+const navClass = 'w-8 h-9 sm:w-auto sm:h-10 sm:px-4 shrink-0 flex items-center justify-center whitespace-nowrap rounded-lg border text-sm font-medium transition-colors'
+const idleClass = 'border-gray-300 dark:border-blue-900/40 hover:border-orange-500/50 dark:hover:border-orange-500/50 text-gray-700 dark:text-gray-300'
+const disabledClass = 'pointer-events-none opacity-40 border-gray-200 dark:border-blue-900/20 text-gray-400 dark:text-gray-600'
 
 const { data: posts } = await useAsyncData(
   () => `blog-posts-page-${page.value}`,

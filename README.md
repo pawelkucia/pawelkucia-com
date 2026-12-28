@@ -1,6 +1,6 @@
 # pawelkucia.com
 
-Personal portfolio and blog site for Paweł Kucia — Full Stack Engineer.
+Personal portfolio and blog site for Paweł Kucia — Full Stack Software Engineer.
 
 Built with **Nuxt 3**, **Tailwind CSS**, and **@nuxt/content** for static Markdown-based blog posts.
 

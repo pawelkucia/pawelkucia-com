@@ -80,8 +80,8 @@ import RecentPosts from '~/components/sections/RecentPosts.vue'
 import Contact from '~/components/sections/Contact.vue'
 
 const siteUrl = 'https://pawelkucia.com'
-const pageTitle = 'Paweł Kucia - Full Stack Engineer'
-const pageDescription = 'Full Stack Engineer passionate about creating beautiful and functional web applications, specializing in modern web technologies and cloud solutions.'
+const pageTitle = 'Paweł Kucia - Full Stack Software Engineer'
+const pageDescription = 'Full Stack Software Engineer passionate about creating beautiful and functional web applications, specializing in modern web technologies and cloud solutions.'
 const ogImage = `${siteUrl}/images/pawelkucia.jpg`
 
 useHead({
@@ -102,14 +102,14 @@ useHead({
     { property: 'og:site_name', content: 'Paweł Kucia' },
     { property: 'og:locale', content: 'en_US' },
     { property: 'og:image', content: ogImage },
-    { property: 'og:image:alt', content: 'Paweł Kucia — Full Stack Engineer' },
+    { property: 'og:image:alt', content: 'Paweł Kucia — Full Stack Software Engineer' },
     { property: 'og:image:type', content: 'image/jpeg' },
     // Twitter Card
     { name: 'twitter:card', content: 'summary_large_image' },
     { name: 'twitter:title', content: pageTitle },
     { name: 'twitter:description', content: pageDescription },
     { name: 'twitter:image', content: ogImage },
-    { name: 'twitter:image:alt', content: 'Paweł Kucia — Full Stack Engineer' },
+    { name: 'twitter:image:alt', content: 'Paweł Kucia — Full Stack Software Engineer' },
   ],
   script: [
     {
@@ -119,7 +119,7 @@ useHead({
         '@type': 'Person',
         name: 'Paweł Kucia',
         url: siteUrl,
-        jobTitle: 'Full Stack Engineer',
+        jobTitle: 'Full Stack Software Engineer',
         description: pageDescription,
         image: ogImage,
         sameAs: [
@@ -138,7 +138,7 @@ const typedText = ref(null)
 const typingContainer = ref(null)
 let hasStartedTyping = false
 
-const text = "Full Stack Engineer passionate about creating beautiful and functional web applications, specializing in modern web technologies and cloud solutions."
+const text = "Full Stack Software Engineer passionate about creating beautiful and functional web applications, specializing in modern web technologies and cloud solutions."
 let currentCharIndex = 0
 
 const typeText = () => {

@@ -8,6 +8,7 @@ export default defineNuxtConfig({
     '@nuxtjs/color-mode',
     '@nuxtjs/google-fonts'
   ],
+  css: ['@fortawesome/fontawesome-svg-core/styles.css'],
   nitro: {
     prerender: {
       routes: ['/sitemap.xml']
@@ -39,9 +40,9 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
-      title: 'Paweł Kucia - Full Stack Engineer',
+      title: 'Paweł Kucia - Full Stack Software Engineer',
       meta: [
-        { name: 'description', content: 'Paweł Kucia Full Stack Engineer Portfolio' }
+        { name: 'description', content: 'Paweł Kucia Full Stack Software Engineer Portfolio' }
       ],
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }

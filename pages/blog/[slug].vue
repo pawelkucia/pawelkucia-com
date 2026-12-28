@@ -43,6 +43,8 @@
                     prose-li:text-gray-600 dark:prose-li:text-gray-300">
           <ContentRenderer :value="post" />
         </div>
+
+        <AuthorBox />
       </template>
 
       <p v-else class="text-gray-500 dark:text-gray-400">Post not found.</p>
@@ -53,6 +55,7 @@
 
 <script setup lang="ts">
 import TheHeader from '~/components/TheHeader.vue'
+import AuthorBox from '~/components/AuthorBox.vue'
 
 const route = useRoute()
 const slug = route.params.slug as string
